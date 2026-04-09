@@ -1,0 +1,276 @@
+:root {
+    --blanco: hsl(0, 0%, 100%);
+    --negro:#000;
+    --primario: hsl(0, 0%, 20%);
+    --primario-oscuro: hsl(0, 0%, 12%);
+    --secundario: #ffce00;
+    --secundario-oscuro: rgb(233, 287, 2);
+
+    --fuente-principal: "Staatliches", cursive;
+}
+
+html {
+    font-size: 62.5%;
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+/*Globales*/
+body {
+    font-size: 16px;
+    background-color: var(--primario);
+    line-height: 1.5;
+}
+
+p {
+    font-size: 1.8rem;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--blanco);
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    width: 100%;
+}
+
+h1, h2, h3 {
+   text-align: center;
+   font-family: var(--fuente-principal);
+   color: var(--secundario);
+}
+
+h1 {
+    font-size: 4rem;
+}
+
+h2 {
+    font-size: 3.2rem;
+}
+
+h3 {
+    font-size: 2.4rem;
+}
+
+.contenedor {
+    max-width: 120rem;
+    margin: 0 auto;
+}
+
+/*Header*/
+.header {
+    display: flex;
+    justify-content: center;
+}
+
+.header__logo {
+    margin: 3rem 0;
+}
+
+/*Navegacion*/
+.navegacion {
+    background-color: var(--primario-oscuro);
+    padding: 1rem 0;
+    display: flex;
+    justify-content: center;
+    /* gap: 2rem; forma nueva de separacion */
+}
+
+.navegacion__enlace {
+    font-family: var(--fuente-principal);
+    font-size: 3rem;
+    color: var(--blanco);
+    margin-right: 2rem;
+}
+
+.navegacion__enlace:last-of-type {
+    margin-right: 0;
+}
+
+.navegacion__enlace--activo, .navegacion__enlace:hover {
+    color: var(--secundario);
+}
+
+/*Grid*/
+.grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/*Graficos*/
+.grafico {
+    min-height: 30rem;
+    background-repeat: no-repeat;
+    background-size: cover;
+    grid-column: 1 / 3;
+}
+
+.grafico--camisas {
+    grid-row: 2 / 3 ;
+    background-image: url("/img/grafico1.jpg");
+    height: 100%;
+    width: 100%;
+}
+
+.grafico--node {
+    grid-row: 8 / 9;
+    background-image: url("/img/grafico2.jpg");
+}
+
+@media (min-width: 768px) {
+    .grafico--node {
+        grid-row: 5 / 6;
+        grid-column: 2 / 4;
+        background-image: url("/img/grafico2.jpg");
+
+    }
+}
+
+/*Productos*/
+.producto {
+    background-color: var(--primario-oscuro);
+    padding: 1rem;
+}
+
+.producto__nombre {
+    font-size: 4rem;
+}
+
+.producto__precio {
+    font-size: 2.8rem;
+    color: var(--secundario);
+}
+
+.producto__nombre, .producto__precio {
+    font-family: var(--fuente-principal);
+    margin: 1rem 0;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/*Nosotros*/
+.nosotros {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    row-gap: 2rem;
+}
+
+.fondo {
+    background-color: hsla(277, 64%, 61%, 1);
+}
+
+.fondo img {
+    opacity: .5;
+    height: 100%;
+}
+
+@media (min-width: 768px) {
+    .nosotros {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 2rem;
+    }
+}
+
+.nosotros__contenido {
+    grid-row: 2 / 3;
+}
+
+@media (min-width: 768px) {
+    .nosotros__contenido {
+        grid-row: 1 / 2;
+    }
+}
+
+/*Comprar*/
+.comprar {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: repeat(2, auto);
+}
+
+@media (min-width: 768px) {
+    .comprar {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.comprar__contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.comprar__titulo {
+    margin: 0;
+}
+
+/*Pagina Producto*/
+
+@media (min-width: 768px) {
+    .camisa {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 2rem;
+    }
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.formulario__campo {
+    border: 1rem solid var(--primario-oscuro);
+    background-color: var(--primario);
+    color: var(--blanco);
+    font-size: 2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 1rem;
+    
+}
+
+.formulario__submit {
+    background-color: var(--secundario);
+    border: none;
+    font-family: var(--fuente-principal);
+    padding: 2rem;
+    transition: background-color .3s ease;
+    font-size: 2rem;
+    grid-column:1 / 3 ;
+}
+
+.formulario__submit:hover {
+    
+    cursor: pointer;
+}
+
+/*Footer*/
+.footer {
+    background-color: var(--primario-oscuro);
+    padding: 1rem 0;
+    margin-top: 2rem;
+}
+
+.footer__texto {
+    text-align: center;
+    font-family: var(--fuente-principal);
+    font-size: 2rem;
+}
